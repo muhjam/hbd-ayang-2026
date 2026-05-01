@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600&family=Caveat:wght@700&family=Quicksand:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body id="body-container">
+    <!-- Floating Balloons Decoration -->
+    <div id="balloon-layer" class="balloon-layer" aria-hidden="true"></div>
+
+    <!-- Initial Overlay -->
+    <div id="start-overlay" class="overlay active">
+        <div class="glass-card">
+            <div class="card-decor">
+                <span>🎂</span><span>✨</span><span>🎀</span><span>🌟</span><span>🎉</span>
+            </div>
+            <h1>HII AYANGG KUUU</h1>
+            <p>Klik tombol di bawah ini ya sayang ❤️</p>
+            <button id="start-btn" class="primary-btn">Mulai Sekarang</button>
+            <div class="card-decor card-decor-bottom">
+                <span>🎈</span><span>💕</span><span>🎊</span><span>💖</span><span>🎈</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage 1: Video Message -->
+    <section id="stage-video" class="stage hidden">
+        <div class="video-container">
+            <video id="hbd-video" playsinline>
+                <source src="assets/video/message.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <!-- Stage 2: Cake & Blowing Candle -->
+    <section id="stage-cake" class="stage hidden">
+        <div class="cake-container">
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="icing"></div>
+                <div class="drip drip1"></div>
+                <div class="drip drip2"></div>
+                <div class="drip drip3"></div>
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+            <div class="instruction">
+                <p id="instruction-text">Ucapkan "Jamjam Ganteng" untuk meniup lilin! 🎤</p>
+                <div class="speech-prompt" id="speech-prompt">
+                    <span class="speech-word" id="word-jamjam">Jamjam</span>
+                    <span class="speech-word" id="word-ganteng">Ganteng</span>
+                </div>
+                <p class="mic-hint">Tap layar untuk mengucapkan ✨</p>
+            </div>
+        </div>
+        <audio id="hbd-music" loop>
+            <source src="assets/music/hbd.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <!-- Stage 3: 3D Memories Viewport -->
+    <section id="stage-memories" class="stage hidden">
+        <div class="viewport">
+            <div id="gallery-scene" class="scene">
+                <!-- 3D Photos will be injected here -->
+            </div>
+
+            <div id="intro-scroll" class="intro-overlay">
+                <h2 class="intro-title">Scroll yaa ayangg❤️...</h2>
+                <div class="scroll-icon">↓</div>
+            </div>
+
+            <div class="scroll-progress"></div>
+        </div>
+    </section>
+
+    <!-- Stage 4: Special Message -->
+    <section id="stage-final" class="stage hidden">
+        <div class="final-message-container">
+            <div class="message-card">
+                <div class="card-decor">
+                    <span>🎂</span><span>🎉</span><span>🎀</span><span>✨</span><span>🎊</span>
+                </div>
+                <div class="message-content">
+                    <p>Hii cayangg,</p>
+                    <p>makasih ingin merayakan salah satu hari yang special untuk kamu bersama aku.</p>
+                    <p>aku bangga punya kamu, baik, cantik, pinter, ga mau menyerah, dan masih banyak kebaikan kamu.
+                        makasih juga udah percaya sama aku dan menjalani LDR ini, berat loo LDR ituu, tapi aku salut
+                        sama kamu.</p>
+                    <p>Dan untuk doa yang pastinya ga hanya ketika moment ini aku berdoa, tapi tiap hari aku doain kamu
+                        yang terbaik.</p>
+                    <p>Semangat yaa sayang, ingat, umur bertambah ini pasti ada tantangan yang berat juga ke depan nya,
+                        tapi aku yakin kamu bisa melalui itu dan aku selalu ada untuk kamu.</p>
+                    <p>Jadi jangan takut yaa sayang. apapun yang terjadi semangat dan jangan menyerah. tetap selalu
+                        menjadi kalida versi terbaik di tiap harinya. love u sayangg, selamat ulang tahun yaa❤️❤️</p>
+                </div>
+                <div class="message-footer">
+                    <span>With Love, Always.</span>
+                </div>
+                <div class="card-decor card-decor-bottom">
+                    <span>💖</span><span>🌸</span><span>💕</span><span>🌸</span><span>💖</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
