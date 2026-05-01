@@ -28,9 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const el = document.createElement('span');
             el.className = 'balloon-item';
             el.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
-            const size  = 1.8 + Math.random() * 1.4;        // 1.8–3.2rem
-            const left  = 5 + Math.random() * 90;           // 5%–95% from left
-            const dur   = 6 + Math.random() * 8;            // 6–14s
+            const size = 1.8 + Math.random() * 1.4;        // 1.8–3.2rem
+            const left = 5 + Math.random() * 90;           // 5%–95% from left
+            const dur = 6 + Math.random() * 8;            // 6–14s
             const delay = Math.random() * 3;
             el.style.cssText = `left:${left}%;font-size:${size}rem;animation-duration:${dur}s;animation-delay:${delay}s`;
             balloonLayer.appendChild(el);
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(launchBalloon, 1800);
 
         // Side confetti columns
-        const sideEmojisLeft  = ['🎈', '🌸', '💕', '✨', '🎊', '💖', '🎀'];
+        const sideEmojisLeft = ['🎈', '🌸', '💕', '✨', '🎊', '💖', '🎀'];
         const sideEmojisRight = ['🎉', '💖', '🌸', '🎈', '✨', '💕', '🎊'];
 
         function makeSide(side, emojis) {
@@ -57,11 +57,44 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             document.body.appendChild(div);
         }
-        makeSide('left',  sideEmojisLeft);
+        makeSide('left', sideEmojisLeft);
         makeSide('right', sideEmojisRight);
     }
 
     initDecorations();
+
+    // Video queue — plays in order, then goes to cake stage
+    const videoQueue = [
+        { src: 'assets/video/message-1.mp4', label: '🎥 Presiden Indonesia ke-8' },
+        { src: 'assets/video/message-2.mp4', label: '🎥 Jungkok BTS' },
+    ];
+    let videoIndex = 0;
+
+    const videoBadge = document.getElementById('video-badge');
+    const videoBadgeText = document.getElementById('video-badge-text');
+
+    function playNextVideo() {
+        if (videoIndex >= videoQueue.length) {
+            // All videos done → go to cake
+            transitionToStage(stageCake);
+            hbdMusic.play();
+            initBlowDetection();
+            return;
+        }
+
+        const current = videoQueue[videoIndex];
+        hbdVideo.src = current.src;
+        hbdVideo.load();
+
+        // Show badge
+        videoBadgeText.textContent = current.label;
+        videoBadge.classList.remove('hidden');
+
+        hbdVideo.play().catch(e => console.warn('Video play error:', e));
+        videoIndex++;
+    }
+
+    hbdVideo.addEventListener('ended', playNextVideo);
 
     // Start Button Logic
     startBtn.addEventListener('click', () => {
@@ -69,15 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             startOverlay.style.display = 'none';
             transitionToStage(stageVideo);
-            hbdVideo.play();
+            playNextVideo();
         }, 800);
-    });
-
-    // Stage 1 -> Stage 2
-    hbdVideo.addEventListener('ended', () => {
-        transitionToStage(stageCake);
-        hbdMusic.play();
-        initBlowDetection();
     });
 
     function transitionToStage(targetStage) {
@@ -87,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Gimmick: tap screen to "say" each word, candle blows after both lit
     function initBlowDetection() {
-        const wordJamjam  = document.getElementById('word-jamjam');
+        const wordJamjam = document.getElementById('word-jamjam');
         const wordGanteng = document.getElementById('word-ganteng');
         let clickCount = 0;
 
@@ -121,22 +147,22 @@ document.addEventListener('DOMContentLoaded', () => {
     function init3DGallery() {
         // Set body height to enable scrolling
         document.body.style.height = (photoCount * 120) + "vh";
-        
+
         // Adjust spread for mobile
         const currentSpread = window.innerWidth < 600 ? 150 : 350;
-        
+
         // Inject Photos
         for (let i = 1; i <= photoCount; i++) {
             const frame = document.createElement('div');
             frame.className = 'photo-frame';
-            
+
             const zPos = -(i - 1) * zSpacing;
             const xPos = (Math.random() - 0.5) * currentSpread;
             const yPos = (Math.random() - 0.5) * currentSpread;
             const rotation = (Math.random() - 0.5) * 15;
 
             frame.style.transform = `translate3d(${xPos}px, ${yPos}px, ${zPos}px) translate(-50%, -50%) rotate(${rotation}deg)`;
-            
+
             const img = document.createElement('img');
             // Try different extensions since we renamed them
             // In a real scenario we'd know the ext, but I'll use a safer approach
@@ -147,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const filename = getPhotoFilename(i);
             img.src = `assets/img/${filename}`;
             img.loading = 'lazy';
-            
+
             const caption = document.createElement('div');
             caption.className = 'photo-caption';
             caption.innerText = `Memories #${i}`;
@@ -197,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
             transitionToStage(stageFinal);
             // Allow stage-final to handle its own scrolling
             document.body.style.height = '100vh';
-            document.body.style.overflow = 'hidden'; 
+            document.body.style.overflow = 'hidden';
             window.removeEventListener('scroll', handle3DScroll);
         }
 
@@ -206,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
         frames.forEach((frame, i) => {
             const frameZ = -i * zSpacing;
             const distance = currentZ + frameZ;
-            
+
             if (distance > 300) {
                 frame.style.opacity = '0';
                 frame.style.pointerEvents = 'none';

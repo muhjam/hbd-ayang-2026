@@ -159,13 +159,53 @@ body {
 }
 
 .glass-card h1 {
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
     font-family: 'Quicksand', sans-serif;
     background: linear-gradient(to right, #ff4d6d, #c9184a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+.overlay-sub {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.overlay-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    opacity: 0.85;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* Video counter badge */
+.video-badge {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 117, 143, 0.85);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.5s ease;
+    z-index: 20;
+    white-space: nowrap;
+}
+
+.video-badge.hidden { display: none; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
 
 .primary-btn {
     background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
